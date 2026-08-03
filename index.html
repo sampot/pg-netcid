@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="IPv4／CIDR 小算：網段、廣播、可用數。" />
+    <title>IP／CIDR 小算</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .fields div {
+        border-bottom: 1px solid var(--line);
+        padding: 0.4rem 0;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 0.88rem;
+      }
+      .fields strong {
+        display: block;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1>IP／CIDR 小算</h1>
+        <p class="tagline">IPv4 網段 · 廣播 · 可用主機</p>
+      </header>
+      <p id="status" class="status" role="status">待命</p>
+      <label class="field"
+        ><span>CIDR 或 IP／遮罩</span>
+        <input
+          id="input"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="192.168.1.10/24 或 10.0.0.1/255.255.255.0"
+        />
+      </label>
+      <div class="controls">
+        <button type="button" id="btn-calc" class="primary">計算</button>
+        <button type="button" id="btn-sample" class="secondary">範例</button>
+      </div>
+      <div id="fields" class="fields"></div>
+      <p class="hint">目前僅 IPv4。Playgrounds <a href="https://samkuo.me/playgrounds/">遊樂場</a>。</p>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
